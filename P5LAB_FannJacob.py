@@ -1,19 +1,21 @@
 # Jacob Fann
-# 11/1/2026
-# P3LAB
-# Using integer division and if/else statements
+# 11/14/2026
+# P5LAB
+# Using functions on an old assignment
 
-import random
 
 def disperse_change(change):
     #Convert the float value into an integer
     change = int(change * 100)
+
         
     if change == 0:
         print("No Change Due")
 
     #Calculate the amount of each coin needed
     #integer division - //
+
+
     num_dollars = change // 100
     change = change - (num_dollars * 100)
 
@@ -65,21 +67,35 @@ def disperse_change(change):
         else:
             print("Pennies")
 
+def cash_get(owed):
+     # Get float input from the user
+    cash = float(input("How much cash will you put in the self-checkout? "))
+    # Calculate how much change is left over
+    change = cash - owed
+    # Check if amount given is enough to cover amount owed
+    if owed < cash:
+        print("Here is your change. Thank you, please come again!")
+        disperse_change(change)
+    elif cash < 0:
+        print("How did you manage to put negative money in? Please try again.")
+        cash_get(owed)
+    else:
+        # Subtract amount given from owed amount, tell user their new amount they owe
+        print("Not enough money! Please insert more.")
+        owed = owed - cash
+        print(f"You now owe: {owed:.2f}")
+        # Call this funtion again to redo the process until enough is given
+        cash_get(owed)
+
 def main():
+    import random
 
     # Generate random  number of money owed
     owed = round(random.uniform(0.01, 100.00), 2)
-    # Display amount owed
-    print(f"You owe {owed:,.2f}")
-    #Get float input for amount_paid
-    amount_paid = float(input("How much cash will you put in the self-checkout? "))
-    # Calculate how much change
-    change = amount_paid - owed
-    # Display change
-    print(f"Your change is {change:,.2f}")
-    # Call disperse_change function
-    disperse_change(change)
+    print(f"You owe {owed}")
+    cash_get(owed)
 
-# Call main function
 if __name__ == "__main__":
     main()
+
+    
